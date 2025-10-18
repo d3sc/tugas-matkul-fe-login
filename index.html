@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Form Login</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #fff;
+      --accent: #2563eb;
+      --muted: #6b7280
+    }
+
+    body {
+      font-family: Inter, system-ui, Segoe UI, Roboto, "Helvetica Neue", Arial;
+      margin: 0;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh
+    }
+
+    .card {
+      background: var(--card);
+      padding: 28px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(16, 24, 40, 0.08);
+      width: 100%;
+      max-width: 420px
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 20px
+    }
+
+    p.lead {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14px
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 6px;
+      color: #111827
+    }
+
+    .field {
+      margin-bottom: 14px
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #e6e9ef;
+      border-radius: 8px;
+      font-size: 14px
+    }
+
+    .row {
+      display: flex;
+      gap: 10px
+    }
+
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 14px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer
+    }
+
+    .btn:disabled {
+      opacity: .6;
+      cursor: not-allowed
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    .error {
+      color: #b91c1c;
+      font-size: 13px;
+      margin-top: 6px
+    }
+
+    .password-toggle {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      color: var(--muted);
+      font-size: 13px
+    }
+  </style>
+</head>
+
+<body>
+  <main class="card" aria-labelledby="title">
+    <h1 id="title">Masuk / Login</h1>
+    <p class="lead">Silakan masukkan Nama, Email, dan Password Anda.</p>
+
+    <form id="loginForm" action="/login" method="POST" novalidate>
+      <div class="field">
+        <label for="name">Nama</label>
+        <input id="name" name="name" type="text" placeholder="Contoh: Budi Santoso" required minlength="2" />
+        <div class="error" id="err-name" aria-live="polite"></div>
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="nama@email.com" required />
+        <div class="error" id="err-email" aria-live="polite"></div>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <div style="display:flex;align-items:center;gap:8px">
+          <input id="password" name="password" type="password" placeholder="Minimal 8 karakter" required
+            minlength="8" />
+          <button type="button" class="password-toggle" id="togglePwd"
+            aria-label="Tampilkan password">Tampilkan</button>
+        </div>
+        <div class="error" id="err-password" aria-live="polite"></div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+        <div class="muted">Belum punya akun? <a href="#">Daftar</a></div>
+        <button class="btn" type="submit">Masuk</button>
+      </div>
+    </form>
+  </main>
+</body>
+
+</html>
